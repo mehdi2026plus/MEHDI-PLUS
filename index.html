@@ -1,1 +1,511 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEHDI PLUS</title>
+<style>
+:root{
+--neon:#a020f0;
+--glow:#c65cff;
+--bg:#07040d;
+--panel:#120b1d;
+--text:#f7efff;
+--green:#20db83;
+--red:#ff426d;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,Arial,sans-serif;
+padding-bottom:95px;
+}
+header{
+text-align:center;
+padding:25px 12px 18px;
+background:radial-gradient(ellipse at top,#301052,#07040d 75%);
+border-bottom:1px solid var(--neon);
+}
+.logo{
+font-size:29px;
+font-weight:bold;
+font-style:italic;
+text-shadow:0 0 15px var(--glow);
+}
+.logo span{color:var(--glow)}
+.tagline{color:#cda8ec;font-size:12px;margin-top:8px}
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 18px;
+}
+.circle{
+width:45px;height:45px;
+border:1px solid var(--neon);
+border-radius:50%;
+display:grid;
+place-items:center;
+color:var(--glow);
+font-size:23px;
+}
+main{max-width:700px;margin:auto;padding:12px}
+.hero{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 5px;
+}
+.avatar{
+width:105px;height:105px;
+border-radius:50%;
+border:3px solid var(--neon);
+box-shadow:0 0 18px var(--glow);
+display:grid;
+place-items:center;
+font-size:45px;
+background:var(--panel);
+}
+.hero h2{font-size:19px}
+.hero p{font-size:13px;color:#cda8ec}
+.card{
+background:linear-gradient(145deg,#1b102a,#0c0814);
+border:1px solid #562080;
+border-radius:20px;
+padding:16px;
+margin:12px 0;
+box-shadow:0 0 10px #6510a522;
+}
+.card h3{margin:0 0 14px;font-size:16px}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.stat{text-align:center;padding:13px 7px}
+.stat .symbol{font-size:27px;color:var(--glow)}
+.stat strong{display:block;margin-top:9px;font-size:16px}
+.muted{color:#b9a5c9;font-size:12px}
+button,input,select{
+font-family:inherit;
+}
+button{
+background:linear-gradient(100deg,#401078,#7916c4);
+color:white;
+border:1px solid #8734ca;
+border-radius:12px;
+padding:12px;
+cursor:pointer;
+}
+input,select{
+width:100%;
+background:#090610;
+color:white;
+border:1px solid #583078;
+border-radius:10px;
+padding:12px;
+margin:6px 0 12px;
+}
+label{font-size:13px;color:#d8b8f5}
+.page{display:none}
+.page.active{display:block}
+.neon{
+color:var(--glow);
+text-shadow:0 0 10px var(--neon);
+}
+.task{
+padding:12px;
+background:#1b1128;
+border:1px solid #45205f;
+border-radius:12px;
+margin:8px 0;
+}
+nav{
+position:fixed;
+bottom:0;left:0;right:0;
+background:#10091a;
+border-top:1px solid #65229a;
+display:flex;
+justify-content:space-around;
+padding:10px 2px;
+z-index:10;
+}
+nav button{
+background:transparent;
+border:0;
+padding:8px 4px;
+font-size:11px;
+color:#c6a9dc;
+}
+nav button.active{
+color:#e2a5ff;
+text-shadow:0 0 12px var(--glow);
+}
+@media(min-width:550px){
+.grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="circle">⚙</div>
+<div class="circle">♟</div>
+</div>
+<header>
+<div class="logo">♛ MEHDI <span>PLUS</span></div>
+<div class="tagline">YOUR PERSONAL ASSISTANT</div>
+</header>
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div class="avatar">👑</div>
+<div>
+<h2>سلام مهدی عزیز 💜</h2>
+<p>امروز رو عالی شروع کن...</p>
+<div id="clock" class="neon">۰۰:۰۰</div>
+<div id="today" class="muted"></div>
+</div>
+</div>
+<div class="grid">
+<div class="card stat">
+<div class="symbol">🛏</div>
+<div class="muted">زمان خواب</div>
+<strong id="sleepStat">23:00</strong>
+</div>
+<div class="card stat">
+<div class="symbol">🏋</div>
+<div class="muted">تمرین امروز</div>
+<strong>آماده تمرین</strong>
+</div>
+<div class="card stat">
+<div class="symbol">📚</div>
+<div class="muted">مطالعه امروز</div>
+<strong>۰ ساعت</strong>
+</div>
+<div class="card stat">
+<div class="symbol">💰</div>
+<div class="muted">موجودی فعلی</div>
+<strong id="balance">۰ تومان</strong>
+</div>
+</div>
+</section>
+<section id="plan" class="page">
+<div class="card">
+<h3>📅 برنامه روزانه</h3>
+<label>نام کار</label>
+<input id="taskName" placeholder="مثلاً مطالعه ریاضی">
+<label>تاریخ</label>
+<input id="taskDate" type="date">
+<label>ساعت</label>
+<input id="taskTime" type="time">
+<button onclick="addTask()">افزودن کار</button>
+<div id="allTasks"></div>
+</div>
+<div class="card">
+<h3>🏫 برنامه مدرسه</h3>
+<p>شنبه تا چهارشنبه</p>
+<p>ساعت رفتن: ۰۶:۳۰ صبح</p>
+<p>ساعت برگشت: ۱۵:۰۰</p>
+<p>مدت مدرسه: ۸٫۵ ساعت</p>
+</div>
+<div class="card">
+<h3>🌙 برنامه خواب</h3>
+<label>ساعت خواب</label>
+<input id="sleepTime" type="time" value="23:00">
+<label>ساعت بیداری</label>
+<input id="wakeTime" type="time" value="07:00">
+<button onclick="saveSleep()">ذخیره تنظیمات خواب</button>
+</div>
+</section>
+
+<section id="sport" class="page">
+<div class="card">
+<h3>🏋️ برنامه تناسب اندام</h3>
+<p>شنا سوئدی: ۳ ست ۸ تایی</p>
+<p>دراز و نشست: ۳ ست ۱۲ تایی</p>
+<p>اسکات: ۳ ست ۱۵ تایی</p>
+<p>گرم کردن: ۵ دقیقه</p>
+</div>
+<div class="card">
+<h3>🥊 آموزش بوکس</h3>
+<p>۱. حالت ایستادن و گارد</p>
+<p>۲. حرکت پا و تعادل</p>
+<p>۳. مشت جاب</p>
+<p>۴. مشت کراس</p>
+<p>۵. ترکیب ضربات</p>
+</div>
+</section>
+
+<section id="finance" class="page">
+<div class="card">
+<h3>💰 مدیریت مالی</h3>
+<p>موجودی: <strong id="moneyBalance" class="neon">۰ تومان</strong></p>
+<label>مبلغ به تومان</label>
+<input id="moneyAmount" type="number" placeholder="مبلغ">
+<label>نوع تراکنش</label>
+<select id="moneyType">
+<option value="income">درآمد</option>
+<option value="expense">هزینه</option>
+</select>
+<label>توضیحات</label>
+<input id="moneyNote" placeholder="مثلاً خرید یا حقوق">
+<button onclick="addMoney()">ثبت تراکنش</button>
+<h3>تاریخچه مالی</h3>
+<div id="moneyHistory"></div>
+</div>
+</section>
+
+<section id="study" class="page">
+<div class="card">
+<h3>📚 برنامه مطالعه</h3>
+<p>هدف روزانه: ۳ ساعت</p>
+<label>مدت مطالعه به دقیقه</label>
+<input id="studyMinutes" type="number" placeholder="مثلاً ۳۰">
+<button onclick="addStudy()">ثبت مطالعه</button>
+<p id="studyTotal">مطالعه امروز: ۰ دقیقه</p>
+</div>
+</section>
+
+<section id="more" class="page">
+<div class="card">
+<h3>🎯 اهداف من</h3>
+<input id="goalName" placeholder="هدف جدید">
+<button onclick="addGoal()">ثبت هدف</button>
+<div id="goalList"></div>
+</div>
+<div class="card">
+<h3>🎨 تنظیمات رنگ نئون</h3>
+<select id="themeChoice" onchange="changeTheme(this.value)">
+<option value="auto">تغییر خودکار روزانه</option>
+<option value="purple">بنفش</option>
+<option value="blue">آبی</option>
+<option value="pink">صورتی</option>
+<option value="green">سبز</option>
+<option value="red">قرمز</option>
+</select>
+</div>
+<div class="card">
+<h3>🏫 تعطیلات مدرسه</h3>
+<select id="holiday">
+<option value="no">مدرسه تعطیل نیست</option>
+<option value="yes">مدرسه تعطیل است</option>
+</select>
+<button onclick="saveHoliday()">ذخیره وضعیت</button>
+</div>
+</section>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">⌂ خانه</button>
+<button onclick="showPage('plan',this)">📅 برنامه</button>
+<button onclick="showPage('sport',this)">🏋 ورزش</button>
+<button onclick="showPage('study',this)">📚 مطالعه</button>
+<button onclick="showPage('finance',this)">💰 مالی</button>
+<button onclick="showPage('more',this)">••• بیشتر</button>
+</nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.getItem('mp_tasks')||'[]');
+let transactions=JSON.parse(localStorage.getItem('mp_money')||'[]');
+let goals=JSON.parse(localStorage.getItem('mp_goals')||'[]');
+let studyTotal=Number(localStorage.getItem('mp_study')||0);
+
+function save(key,value){
+localStorage.setItem(key,JSON.stringify(value));
+}
+
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+$(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+function addTask(){
+let name=$('taskName').value.trim();
+let date=$('taskDate').value;
+let time=$('taskTime').value;
+if(!name){alert('نام کار را بنویس');return}
+tasks.push({name,date,time,done:false});
+save('mp_tasks',tasks);
+$('taskName').value='';
+renderTasks();
+}
+
+function renderTasks(){
+$('allTasks').innerHTML='';
+tasks.forEach((t,i)=>{
+let div=document.createElement('div');
+div.className='task';
+let title=document.createElement('span');
+title.textContent=(t.done?'✓ ':'')+t.name+' | '+(t.date||'بدون تاریخ')+' '+(t.time||'');
+div.appendChild(title);
+let done=document.createElement('button');
+done.textContent='انجام شد';
+done.onclick=()=>{
+tasks[i].done=!tasks[i].done;
+save('mp_tasks',tasks);
+renderTasks();
+};
+let del=document.createElement('button');
+del.textContent='حذف';
+del.onclick=()=>{
+tasks.splice(i,1);
+save('mp_tasks',tasks);
+renderTasks();
+};
+div.appendChild(done);
+div.appendChild(del);
+$('allTasks').appendChild(div);
+});
+}
+
+function saveSleep(){
+localStorage.setItem('mp_sleep',$('sleepTime').value);
+localStorage.setItem('mp_wake',$('wakeTime').value);
+$('sleepStat').textContent=$('sleepTime').value;
+alert('تنظیمات خواب ذخیره شد');
+}
+
+function addMoney(){
+let amount=Number($('moneyAmount').value);
+let type=$('moneyType').value;
+let note=$('moneyNote').value.trim();
+if(!amount||amount<=0){alert('مبلغ معتبر وارد کن');return}
+transactions.push({amount,type,note});
+save('mp_money',transactions);
+$('moneyAmount').value='';
+$('moneyNote').value='';
+renderMoney();
+}
+
+function renderMoney(){
+let balance=0;
+$('moneyHistory').innerHTML='';
+transactions.forEach((t,i)=>{
+balance+=t.type==='income'?t.amount:-t.amount;
+let div=document.createElement('div');
+div.className='task';
+div.textContent=(t.type==='income'?'درآمد +':'هزینه -')+' '+t.amount.toLocaleString('fa-IR')+' تومان | '+t.note;
+let del=document.createElement('button');
+del.textContent='حذف';
+del.onclick=()=>{
+transactions.splice(i,1);
+save('mp_money',transactions);
+renderMoney();
+};
+div.appendChild(del);
+$('moneyHistory').appendChild(div);
+});
+let formatted=balance.toLocaleString('fa-IR')+' تومان';
+$('moneyBalance').textContent=formatted;
+$('balance').textContent=formatted;
+}
+
+function addStudy(){
+let n=Number($('studyMinutes').value);
+if(!n||n<=0){alert('مدت مطالعه را وارد کن');return}
+studyTotal+=n;
+localStorage.setItem('mp_study',studyTotal);
+$('studyTotal').textContent='مطالعه امروز: '+studyTotal+' دقیقه';
+$('studyMinutes').value='';
+}
+
+function addGoal(){
+let name=$('goalName').value.trim();
+if(!name)return;
+goals.push(name);
+save('mp_goals',goals);
+$('goalName').value='';
+renderGoals();
+}
+
+function renderGoals(){
+$('goalList').innerHTML='';
+goals.forEach((g,i)=>{
+let div=document.createElement('div');
+div.className='task';
+div.textContent=g+' ';
+let del=document.createElement('button');
+del.textContent='حذف';
+del.onclick=()=>{
+goals.splice(i,1);
+save('mp_goals',goals);
+renderGoals();
+};
+div.appendChild(del);
+$('goalList').appendChild(div);
+});
+}
+
+function saveHoliday(){
+localStorage.setItem('mp_holiday',$('holiday').value);
+alert('وضعیت تعطیلی ذخیره شد');
+}
+
+function changeTheme(choice){
+localStorage.setItem('mp_theme',choice);
+applyTheme();
+}
+
+function applyTheme(){
+let colors=['#a020f0','#168cff','#ff45c8','#20db83','#ff426d'];
+let choice=localStorage.getItem('mp_theme')||'auto';
+let color;
+if(choice==='auto'){
+let day=Math.floor(Date.now()/86400000);
+color=colors[day%colors.length];
+}else{
+let map={purple:colors[0],blue:colors[1],pink:colors[2],green:colors[3],red:colors[4]};
+color=map[choice]||colors[0];
+}
+document.documentElement.style.setProperty('--neon',color);
+document.documentElement.style.setProperty('--glow',color);
+}
+
+function updateClock(){
+let d=new Date();
+$('clock').textContent=d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+$('today').textContent=d.toLocaleDateString('fa-IR');
+}
+
+function checkReminders(){
+let now=new Date();
+let date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+let time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+tasks.forEach((t,i)=>{
+if(t.date===date&&t.time===time&&!t.done&&!t.notified){
+alert('یادآوری: '+t.name);
+tasks[i].notified=true;
+save('mp_tasks',tasks);
+}
+});
+}
+
+function startApp(){
+renderTasks();
+renderMoney();
+renderGoals();
+applyTheme();
+updateClock();
+setInterval(updateClock,1000);
+setInterval(checkReminders,15000);
+$('studyTotal').textContent='مطالعه امروز: '+studyTotal+' دقیقه';
+let sleep=localStorage.getItem('mp_sleep');
+let wake=localStorage.getItem('mp_wake');
+if(sleep){$('sleepTime').value=sleep;$('sleepStat').textContent=sleep}
+if(wake)$('wakeTime').value=wake;
+let theme=localStorage.getItem('mp_theme')||'auto';
+$('themeChoice').value=theme;
+let holiday=localStorage.getItem('mp_holiday');
+if(holiday)$('holiday').value=holiday;
+}
+
+startApp();
+</script>
+</body>
+</html>
+
 
