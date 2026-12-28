@@ -505,7 +505,118 @@ if(holiday)$('holiday').value=holiday;
 
 startApp();
 </script>
-</body>
-</html>
+<section id="schoolPlanner" dir="rtl">
+<style>
+#schoolPlanner {
+background:#171323;
+color:white;
+padding:18px;
+border-radius:18px;
+margin:20px 0;
+}
+#schoolPlanner input {
+background:#29223b;
+color:white;
+border:1px solid #7952bd;
+padding:12px;
+border-radius:10px;
+width:100%;
+box-sizing:border-box;
+margin:7px 0;
+}
+#schoolPlanner button {
+background:#8652d6;
+color:white;
+border:0;
+border-radius:10px;
+padding:11px 16px;
+margin:5px 0;
+}
+#schoolPlanner .school-task {
+background:#29223b;
+padding:12px;
+margin-top:9px;
+border-radius:10px;
+}
+</style>
 
+<h2>📚 برنامه‌ریز مدرسه</h2>
+<p>درس‌هات رو مدیریت کن و به اهدافت برس!</p>
 
+<input id="schoolSubject" placeholder="نام درس">
+<input id="schoolWork" placeholder="تکلیف یا فعالیت">
+<input id="schoolDate" type="date">
+
+<button onclick="addSchoolTask()">➕ افزودن برنامه</button>
+
+<h3>برنامه‌های من</h3>
+<div id="schoolTasks"></div>
+
+<script>
+let schoolData = JSON.parse(localStorage.getItem("mehdiSchool") || "[]");
+
+function saveSchool() {
+localStorage.setItem("mehdiSchool", JSON.stringify(schoolData));
+}
+
+function renderSchool() {
+const box = document.getElementById("schoolTasks");
+box.innerHTML = "";
+
+schoolData.forEach((task, index) => {
+const item = document.createElement("div");
+item.className = "school-task";
+
+const title = document.createElement("strong");
+title.textContent = task.subject;
+
+const work = document.createElement("p");
+work.textContent = task.work;
+
+const date = document.createElement("p");
+date.textContent = task.date || "بدون تاریخ";
+
+const done = document.createElement("button");
+done.textContent = task.done ? "انجام شد ✓" : "انجام شد";
+done.onclick = () => {
+schoolData[index].done = !schoolData[index].done;
+saveSchool();
+renderSchool();
+};
+
+const remove = document.createElement("button");
+remove.textContent = "حذف";
+remove.onclick = () => {
+schoolData.splice(index, 1);
+saveSchool();
+renderSchool();
+};
+
+item.append(title, work, date, done, remove);
+box.appendChild(item);
+});
+}
+
+function addSchoolTask() {
+const subject = document.getElementById("schoolSubject").value.trim();
+const work = document.getElementById("schoolWork").value.trim();
+const date = document.getElementById("schoolDate").value;
+
+if (!subject || !work) {
+alert("نام درس و تکلیف را وارد کن!");
+return;
+}
+
+schoolData.push({subject, work, date, done:false});
+saveSchool();
+renderSchool();
+
+document.getElementById("schoolSubject").value = "";
+document.getElementById("schoolWork").value = "";
+document.getElementById("schoolDate").value = "";
+}
+
+renderSchool();
+</script>
+</section></body>
+</htm1>
